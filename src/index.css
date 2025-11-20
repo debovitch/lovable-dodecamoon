@@ -10,7 +10,7 @@ All colors MUST be HSL.
   :root {
     /* Terminal/Console dark theme */
     --background: 210 20% 5%;
-    --foreground: 145 100% 63%;
+    --foreground: 0 0% 100%;
     
     --terminal-green: 145 100% 63%;
     --terminal-cyan: 187 100% 50%;
@@ -18,10 +18,10 @@ All colors MUST be HSL.
     --terminal-red: 0 100% 63%;
     
     --card: 210 20% 8%;
-    --card-foreground: 145 100% 63%;
+    --card-foreground: 0 0% 100%;
 
     --popover: 210 20% 8%;
-    --popover-foreground: 145 100% 63%;
+    --popover-foreground: 0 0% 100%;
 
     --primary: 145 100% 63%;
     --primary-foreground: 210 20% 5%;

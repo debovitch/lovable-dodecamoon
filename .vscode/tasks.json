@@ -1,0 +1,86 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "shell": {
+      "executable": "/bin/zsh",
+      "args": [
+        "-l",
+        "-c"
+      ]
+    }
+  },
+  "tasks": [
+    {
+      "label": "npm: dev",
+      "type": "npm",
+      "script": "dev",
+      "isBackground": true,
+      "group": "build",
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "vite v",
+          "endsPattern": "ready in"
+        }
+      }
+    },
+    {
+      "label": "npm: dev (nvm)",
+      "type": "shell",
+      "command": "source ~/.nvm/nvm.sh && nvm use 22.20.0 && npm run dev -- --host --port 5173",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "pattern": {
+          "regexp": "^(.+):(\\d+):(\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "vite v",
+          "endsPattern": "ready in"
+        }
+      },
+      "options": {
+        "env": {
+          "FORCE_COLOR": "1"
+        }
+      },
+      "detail": "Start dev server with Node 22 via nvm"
+    },
+    {
+      "type": "typescript",
+      "tsconfig": "tsconfig.node.json",
+      "problemMatcher": [
+        "$tsc"
+      ],
+      "group": "build",
+      "label": "tsc: build - tsconfig.node.json"
+    },
+    {
+      "label": "Check Node",
+      "type": "shell",
+      "command": "node -v",
+      "problemMatcher": []
+    },
+    {
+      "type": "npm",
+      "script": "build:dev",
+      "group": "build",
+      "problemMatcher": [],
+      "label": "npm: build:dev",
+      "detail": "vite build --mode development"
+    }
+  ]
+}
